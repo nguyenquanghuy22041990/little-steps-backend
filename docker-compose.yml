@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: littlesteps-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: littlesteps_user
+      POSTGRES_PASSWORD: littlesteps_password
+      POSTGRES_DB: littlesteps_db
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  minio:
+    image: minio/minio:latest
+    container_name: littlesteps-minio
+    restart: always
+    environment:
+      MINIO_ROOT_USER: littlesteps_minio
+      MINIO_ROOT_PASSWORD: littlesteps_minio_password
+    command: server /data --console-address ":9001"
+    ports:
+      - '9000:9000' # API
+      - '9001:9001' # Console
+    volumes:
+      - minio_data:/data
+
+  minio-init:
+    image: minio/mc:latest
+    container_name: littlesteps-minio-init
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "
+      echo 'Waiting for MinIO to start...';
+      sleep 5;
+      /usr/bin/mc alias set myminio http://minio:9000 littlesteps_minio littlesteps_minio_password;
+      echo 'Creating bucket littlesteps-media...';
+      /usr/bin/mc mb myminio/littlesteps-media || echo 'Bucket already exists';
+      exit 0;
+      "
+
+volumes:
+  postgres_data:
+  minio_data:
