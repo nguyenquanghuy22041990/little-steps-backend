@@ -1,0 +1,82 @@
+import { MediaService } from './media.service';
+import { CreateMediaDto } from './dto/create-media.dto';
+import { UpdateMediaDto } from './dto/update-media.dto';
+export declare class MediaController {
+    private readonly mediaService;
+    constructor(mediaService: MediaService);
+    create(createMediaDto: CreateMediaDto): Promise<{
+        id: string;
+        created_at: Date;
+        updated_at: Date;
+        sort_order: number;
+        type: string;
+        memory_id: string;
+        storage_key: string;
+        mime_type: string;
+        file_name: string;
+        file_size: bigint;
+        width: number | null;
+        height: number | null;
+        duration: import("@prisma/client-runtime-utils").Decimal | null;
+    }>;
+    findAll(): import("@prisma/client").Prisma.PrismaPromise<{
+        id: string;
+        created_at: Date;
+        updated_at: Date;
+        sort_order: number;
+        type: string;
+        memory_id: string;
+        storage_key: string;
+        mime_type: string;
+        file_name: string;
+        file_size: bigint;
+        width: number | null;
+        height: number | null;
+        duration: import("@prisma/client-runtime-utils").Decimal | null;
+    }[]>;
+    findOne(id: string): Promise<{
+        id: string;
+        created_at: Date;
+        updated_at: Date;
+        sort_order: number;
+        type: string;
+        memory_id: string;
+        storage_key: string;
+        mime_type: string;
+        file_name: string;
+        file_size: bigint;
+        width: number | null;
+        height: number | null;
+        duration: import("@prisma/client-runtime-utils").Decimal | null;
+    }>;
+    update(id: string, updateMediaDto: UpdateMediaDto): Promise<{
+        id: string;
+        created_at: Date;
+        updated_at: Date;
+        sort_order: number;
+        type: string;
+        memory_id: string;
+        storage_key: string;
+        mime_type: string;
+        file_name: string;
+        file_size: bigint;
+        width: number | null;
+        height: number | null;
+        duration: import("@prisma/client-runtime-utils").Decimal | null;
+    }>;
+    remove(id: string): Promise<{
+        id: string;
+        created_at: Date;
+        updated_at: Date;
+        sort_order: number;
+        type: string;
+        memory_id: string;
+        storage_key: string;
+        mime_type: string;
+        file_name: string;
+        file_size: bigint;
+        width: number | null;
+        height: number | null;
+        duration: import("@prisma/client-runtime-utils").Decimal | null;
+    }>;
+}

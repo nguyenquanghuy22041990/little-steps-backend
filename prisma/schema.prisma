@@ -4,10 +4,120 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+model User {
+  id         String    @id @default(uuid())
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
+
+  journeys   Journey[]
+
+  @@map("users")
+}
+
+model Journey {
+  id          String    @id @default(uuid())
+  user_id     String
+  type        String    @default("CHILD")
+  title       String
+  description String?
+  start_date  DateTime? @db.Date
+  end_date    DateTime? @db.Date
+  created_at  DateTime  @default(now())
+  updated_at  DateTime  @updatedAt
+
+  user        User       @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  child       Child?
+  milestones  Milestone[]
+
+  @@map("journeys")
+}
+
+model Child {
+  id                 String   @id @default(uuid())
+  journey_id         String   @unique
+  name               String
+  birthday           DateTime @db.Date
+  avatar_storage_key String?
+  created_at         DateTime @default(now())
+  updated_at         DateTime @updatedAt
+
+  journey            Journey  @relation(fields: [journey_id], references: [id], onDelete: Cascade)
+
+  @@map("children")
+}
+
+model MilestoneDefinition {
+  id            String      @id @default(uuid())
+  journey_type  String
+  code          String
+  default_title String
+  sort_order    Int
+  is_active     Boolean     @default(true)
+  created_at    DateTime    @default(now())
+  updated_at    DateTime    @updatedAt
+
+  milestones    Milestone[]
+
+  @@unique([journey_type, code])
+  @@map("milestone_definitions")
+}
+
+model Milestone {
+  id                      String   @id @default(uuid())
+  journey_id              String
+  milestone_definition_id String?
+  title                   String
+  description             String?
+  occurred_at             DateTime
+  sort_order              Int
+  created_at              DateTime @default(now())
+  updated_at              DateTime @updatedAt
+
+  journey                 Journey              @relation(fields: [journey_id], references: [id], onDelete: Cascade)
+  definition              MilestoneDefinition? @relation(fields: [milestone_definition_id], references: [id], onDelete: SetNull)
+  memories                Memory[]
+
+  @@map("milestones")
+}
+
+model Memory {
+  id           String   @id @default(uuid())
+  milestone_id String
+  title        String
+  description  String?
+  occurred_at  DateTime
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+
+  milestone    Milestone @relation(fields: [milestone_id], references: [id], onDelete: Cascade)
+  media        Media[]
+
+  @@map("memories")
+}
+
+model Media {
+  id          String   @id @default(uuid())
+  memory_id   String
+  type        String   // "IMAGE" or "VIDEO"
+  storage_key String
+  mime_type   String
+  file_name   String
+  file_size   BigInt
+  width       Int?
+  height      Int?
+  duration    Decimal?
+  sort_order  Int
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  memory      Memory   @relation(fields: [memory_id], references: [id], onDelete: Cascade)
+
+  @@map("media")
 }

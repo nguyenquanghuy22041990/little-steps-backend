@@ -1,0 +1,64 @@
+import { PrismaClient } from '@prisma/client';
+import { PrismaPg } from '@prisma/adapter-pg';
+import * as dotenv from 'dotenv';
+
+dotenv.config();
+
+const adapter = new PrismaPg({
+  connectionString: process.env.DATABASE_URL,
+});
+const prisma = new PrismaClient({ adapter });
+
+async function main() {
+  console.log('Seeding dummy user...');
+  const DUMMY_USER_ID = '00000000-0000-0000-0000-000000000000';
+  await prisma.user.upsert({
+    where: { id: DUMMY_USER_ID },
+    update: {},
+    create: { id: DUMMY_USER_ID },
+  });
+
+  console.log('Seeding milestone definitions...');
+
+  const definitions = [
+    { code: 'FIRST_SMILE', title: 'First Smile', order: 10 },
+    { code: 'FIRST_ROLLOVER', title: 'First Rollover', order: 20 },
+    { code: 'FIRST_CRAWL', title: 'First Crawl', order: 30 },
+    { code: 'FIRST_TOOTH', title: 'First Tooth', order: 40 },
+    { code: 'FIRST_STEP', title: 'First Step', order: 50 },
+    { code: 'FIRST_WORD', title: 'First Word', order: 60 },
+    { code: 'FIRST_BIRTHDAY', title: 'First Birthday', order: 70 },
+  ];
+
+  for (const def of definitions) {
+    await prisma.milestoneDefinition.upsert({
+      where: {
+        journey_type_code: {
+          journey_type: 'CHILD',
+          code: def.code,
+        },
+      },
+      update: {
+        default_title: def.title,
+        sort_order: def.order,
+      },
+      create: {
+        journey_type: 'CHILD',
+        code: def.code,
+        default_title: def.title,
+        sort_order: def.order,
+      },
+    });
+  }
+
+  console.log('Seeding completed.');
+}
+
+main()
+  .catch((e) => {
+    console.error(e);
+    process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+  });
