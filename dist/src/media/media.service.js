@@ -24,11 +24,13 @@ let MediaService = class MediaService {
             const count = await this.prisma.media.count({ where: { memory_id: rest.memory_id } });
             finalSortOrder = (count + 1) * 10;
         }
+        const dataToSave = {
+            ...rest,
+            file_size: BigInt(rest.file_size),
+            sort_order: finalSortOrder,
+        };
         return this.prisma.media.create({
-            data: {
-                ...rest,
-                sort_order: finalSortOrder,
-            },
+            data: dataToSave,
         });
     }
     findAll() {

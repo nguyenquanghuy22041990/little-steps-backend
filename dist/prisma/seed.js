@@ -43,7 +43,7 @@ const adapter = new adapter_pg_1.PrismaPg({
 const prisma = new client_1.PrismaClient({ adapter });
 async function main() {
     console.log('Seeding dummy user...');
-    const DUMMY_USER_ID = '00000000-0000-0000-0000-000000000000';
+    const DUMMY_USER_ID = 'd1b764cb-58a4-47ed-87cb-1555df6d0b57';
     await prisma.user.upsert({
         where: { id: DUMMY_USER_ID },
         update: {},

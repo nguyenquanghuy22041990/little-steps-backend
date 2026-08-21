@@ -40,6 +40,8 @@ services:
       /usr/bin/mc alias set myminio http://minio:9000 littlesteps_minio littlesteps_minio_password;
       echo 'Creating bucket littlesteps-media...';
       /usr/bin/mc mb myminio/littlesteps-media || echo 'Bucket already exists';
+      echo 'Setting bucket policy to public (download)...';
+      /usr/bin/mc anonymous set download myminio/littlesteps-media;
       exit 0;
       "
 

@@ -16,11 +16,14 @@ export class MediaService {
       finalSortOrder = (count + 1) * 10;
     }
 
+    const dataToSave = {
+      ...rest,
+      file_size: BigInt(rest.file_size),
+      sort_order: finalSortOrder,
+    };
+
     return this.prisma.media.create({
-      data: {
-        ...rest,
-        sort_order: finalSortOrder,
-      },
+      data: dataToSave,
     });
   }
 
