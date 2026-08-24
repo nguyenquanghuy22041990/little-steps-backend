@@ -62,7 +62,14 @@ let StorageService = class StorageService {
             forcePathStyle: true,
         });
     }
-    async getPresignedUploadUrl(mimeType, extension) {
+    async getPresignedUploadUrl(mimeType, extension, fileSize) {
+        if (fileSize) {
+            const isVideo = mimeType.startsWith('video/');
+            const maxLimit = isVideo ? 50 * 1024 * 1024 : 10 * 1024 * 1024;
+            if (fileSize > maxLimit) {
+                throw new common_1.BadRequestException(`File size exceeds the maximum limit of ${maxLimit / (1024 * 1024)}MB`);
+            }
+        }
         try {
             const storageKey = `${crypto.randomUUID()}.${extension}`;
             const command = new client_s3_1.PutObjectCommand({

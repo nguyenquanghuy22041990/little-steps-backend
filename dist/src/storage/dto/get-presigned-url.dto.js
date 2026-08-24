@@ -15,6 +15,7 @@ const swagger_1 = require("@nestjs/swagger");
 class GetPresignedUrlDto {
     mimeType;
     extension;
+    fileSize;
 }
 exports.GetPresignedUrlDto = GetPresignedUrlDto;
 __decorate([
@@ -29,4 +30,10 @@ __decorate([
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", String)
 ], GetPresignedUrlDto.prototype, "extension", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ example: 5000000, description: 'File size in bytes', required: false }),
+    (0, class_validator_1.IsNumber)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Number)
+], GetPresignedUrlDto.prototype, "fileSize", void 0);
 //# sourceMappingURL=get-presigned-url.dto.js.map

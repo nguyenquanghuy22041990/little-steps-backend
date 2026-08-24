@@ -11,6 +11,7 @@ export class StorageController {
     return this.storageService.getPresignedUploadUrl(
       getPresignedUrlDto.mimeType,
       getPresignedUrlDto.extension,
+      getPresignedUrlDto.fileSize,
     );
   }
 }

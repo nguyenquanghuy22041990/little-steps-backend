@@ -22,7 +22,7 @@ let StorageController = class StorageController {
         this.storageService = storageService;
     }
     async getPresignedUrl(getPresignedUrlDto) {
-        return this.storageService.getPresignedUploadUrl(getPresignedUrlDto.mimeType, getPresignedUrlDto.extension);
+        return this.storageService.getPresignedUploadUrl(getPresignedUrlDto.mimeType, getPresignedUrlDto.extension, getPresignedUrlDto.fileSize);
     }
 };
 exports.StorageController = StorageController;

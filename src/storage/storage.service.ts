@@ -1,4 +1,4 @@
-import { Injectable, InternalServerErrorException } from '@nestjs/common';
+import { Injectable, InternalServerErrorException, BadRequestException } from '@nestjs/common';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import * as crypto from 'crypto';
@@ -21,7 +21,16 @@ export class StorageService {
     });
   }
 
-  async getPresignedUploadUrl(mimeType: string, extension: string): Promise<{ uploadUrl: string; storageKey: string }> {
+  async getPresignedUploadUrl(mimeType: string, extension: string, fileSize?: number): Promise<{ uploadUrl: string; storageKey: string }> {
+    if (fileSize) {
+      const isVideo = mimeType.startsWith('video/');
+      const maxLimit = isVideo ? 50 * 1024 * 1024 : 10 * 1024 * 1024; // 50MB for video, 10MB for images
+      
+      if (fileSize > maxLimit) {
+        throw new BadRequestException(`File size exceeds the maximum limit of ${maxLimit / (1024 * 1024)}MB`);
+      }
+    }
+
     try {
       const storageKey = `${crypto.randomUUID()}.${extension}`;
       const command = new PutObjectCommand({
