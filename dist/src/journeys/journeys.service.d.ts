@@ -5,15 +5,15 @@ export declare class JourneysService {
     private prisma;
     constructor(prisma: PrismaService);
     create(createJourneyDto: CreateJourneyDto): Promise<{
+        start_date: Date | null;
+        end_date: Date | null;
+        user_id: string;
+        title: string;
+        description: string | null;
         id: string;
         created_at: Date;
         updated_at: Date;
         type: string;
-        description: string | null;
-        title: string;
-        user_id: string;
-        start_date: Date | null;
-        end_date: Date | null;
     }>;
     findAll(): import("@prisma/client").Prisma.PrismaPromise<({
         child: {
@@ -21,73 +21,73 @@ export declare class JourneysService {
             created_at: Date;
             updated_at: Date;
             name: string;
-            journey_id: string;
             birthday: Date;
+            journey_id: string;
             avatar_storage_key: string | null;
         } | null;
     } & {
+        start_date: Date | null;
+        end_date: Date | null;
+        user_id: string;
+        title: string;
+        description: string | null;
         id: string;
         created_at: Date;
         updated_at: Date;
         type: string;
-        description: string | null;
-        title: string;
-        user_id: string;
-        start_date: Date | null;
-        end_date: Date | null;
     })[]>;
     findOne(id: string): Promise<{
-        milestones: {
-            id: string;
-            created_at: Date;
-            updated_at: Date;
-            sort_order: number;
-            description: string | null;
-            title: string;
-            occurred_at: Date;
-            journey_id: string;
-            milestone_definition_id: string | null;
-        }[];
         child: {
             id: string;
             created_at: Date;
             updated_at: Date;
             name: string;
-            journey_id: string;
             birthday: Date;
+            journey_id: string;
             avatar_storage_key: string | null;
         } | null;
+        milestones: {
+            title: string;
+            description: string | null;
+            id: string;
+            created_at: Date;
+            updated_at: Date;
+            occurred_at: Date;
+            journey_id: string;
+            sort_order: number;
+            milestone_definition_id: string | null;
+        }[];
     } & {
+        start_date: Date | null;
+        end_date: Date | null;
+        user_id: string;
+        title: string;
+        description: string | null;
         id: string;
         created_at: Date;
         updated_at: Date;
         type: string;
-        description: string | null;
-        title: string;
-        user_id: string;
-        start_date: Date | null;
-        end_date: Date | null;
     }>;
     update(id: string, updateJourneyDto: UpdateJourneyDto): Promise<{
+        start_date: Date | null;
+        end_date: Date | null;
+        user_id: string;
+        title: string;
+        description: string | null;
         id: string;
         created_at: Date;
         updated_at: Date;
         type: string;
-        description: string | null;
-        title: string;
-        user_id: string;
-        start_date: Date | null;
-        end_date: Date | null;
     }>;
     remove(id: string): Promise<{
+        start_date: Date | null;
+        end_date: Date | null;
+        user_id: string;
+        title: string;
+        description: string | null;
         id: string;
         created_at: Date;
         updated_at: Date;
         type: string;
-        description: string | null;
-        title: string;
-        user_id: string;
-        start_date: Date | null;
-        end_date: Date | null;
     }>;
 }

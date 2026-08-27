@@ -5,14 +5,14 @@ export declare class MilestonesController {
     private readonly milestonesService;
     constructor(milestonesService: MilestonesService);
     create(createMilestoneDto: CreateMilestoneDto): Promise<{
+        title: string;
+        description: string | null;
         id: string;
         created_at: Date;
         updated_at: Date;
-        sort_order: number;
-        description: string | null;
-        title: string;
         occurred_at: Date;
         journey_id: string;
+        sort_order: number;
         milestone_definition_id: string | null;
     }>;
     findAll(journey_id?: string): import("@prisma/client").Prisma.PrismaPromise<({
@@ -21,8 +21,8 @@ export declare class MilestonesController {
                 id: string;
                 created_at: Date;
                 updated_at: Date;
-                sort_order: number;
                 type: string;
+                sort_order: number;
                 memory_id: string;
                 storage_key: string;
                 mime_type: string;
@@ -33,23 +33,23 @@ export declare class MilestonesController {
                 duration: import("@prisma/client-runtime-utils").Decimal | null;
             }[];
         } & {
+            title: string;
+            description: string | null;
             id: string;
             created_at: Date;
             updated_at: Date;
-            description: string | null;
-            title: string;
             occurred_at: Date;
             milestone_id: string;
         })[];
     } & {
+        title: string;
+        description: string | null;
         id: string;
         created_at: Date;
         updated_at: Date;
-        sort_order: number;
-        description: string | null;
-        title: string;
         occurred_at: Date;
         journey_id: string;
+        sort_order: number;
         milestone_definition_id: string | null;
     })[]>;
     findOne(id: string): Promise<{
@@ -58,8 +58,8 @@ export declare class MilestonesController {
                 id: string;
                 created_at: Date;
                 updated_at: Date;
-                sort_order: number;
                 type: string;
+                sort_order: number;
                 memory_id: string;
                 storage_key: string;
                 mime_type: string;
@@ -70,45 +70,45 @@ export declare class MilestonesController {
                 duration: import("@prisma/client-runtime-utils").Decimal | null;
             }[];
         } & {
+            title: string;
+            description: string | null;
             id: string;
             created_at: Date;
             updated_at: Date;
-            description: string | null;
-            title: string;
             occurred_at: Date;
             milestone_id: string;
         })[];
     } & {
+        title: string;
+        description: string | null;
         id: string;
         created_at: Date;
         updated_at: Date;
-        sort_order: number;
-        description: string | null;
-        title: string;
         occurred_at: Date;
         journey_id: string;
+        sort_order: number;
         milestone_definition_id: string | null;
     }>;
     update(id: string, updateMilestoneDto: UpdateMilestoneDto): Promise<{
+        title: string;
+        description: string | null;
         id: string;
         created_at: Date;
         updated_at: Date;
-        sort_order: number;
-        description: string | null;
-        title: string;
         occurred_at: Date;
         journey_id: string;
+        sort_order: number;
         milestone_definition_id: string | null;
     }>;
     remove(id: string): Promise<{
+        title: string;
+        description: string | null;
         id: string;
         created_at: Date;
         updated_at: Date;
-        sort_order: number;
-        description: string | null;
-        title: string;
         occurred_at: Date;
         journey_id: string;
+        sort_order: number;
         milestone_definition_id: string | null;
     }>;
 }

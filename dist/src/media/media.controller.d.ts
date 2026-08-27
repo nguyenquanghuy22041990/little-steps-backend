@@ -8,8 +8,8 @@ export declare class MediaController {
         id: string;
         created_at: Date;
         updated_at: Date;
-        sort_order: number;
         type: string;
+        sort_order: number;
         memory_id: string;
         storage_key: string;
         mime_type: string;
@@ -23,8 +23,8 @@ export declare class MediaController {
         id: string;
         created_at: Date;
         updated_at: Date;
-        sort_order: number;
         type: string;
+        sort_order: number;
         memory_id: string;
         storage_key: string;
         mime_type: string;
@@ -38,8 +38,8 @@ export declare class MediaController {
         id: string;
         created_at: Date;
         updated_at: Date;
-        sort_order: number;
         type: string;
+        sort_order: number;
         memory_id: string;
         storage_key: string;
         mime_type: string;
@@ -53,8 +53,8 @@ export declare class MediaController {
         id: string;
         created_at: Date;
         updated_at: Date;
-        sort_order: number;
         type: string;
+        sort_order: number;
         memory_id: string;
         storage_key: string;
         mime_type: string;
@@ -68,8 +68,8 @@ export declare class MediaController {
         id: string;
         created_at: Date;
         updated_at: Date;
-        sort_order: number;
         type: string;
+        sort_order: number;
         memory_id: string;
         storage_key: string;
         mime_type: string;

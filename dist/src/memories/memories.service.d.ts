@@ -5,20 +5,20 @@ export declare class MemoriesService {
     private prisma;
     constructor(prisma: PrismaService);
     create(createMemoryDto: CreateMemoryDto): Promise<{
+        title: string;
+        description: string | null;
         id: string;
         created_at: Date;
         updated_at: Date;
-        description: string | null;
-        title: string;
         occurred_at: Date;
         milestone_id: string;
     }>;
     findAll(): import("@prisma/client").Prisma.PrismaPromise<{
+        title: string;
+        description: string | null;
         id: string;
         created_at: Date;
         updated_at: Date;
-        description: string | null;
-        title: string;
         occurred_at: Date;
         milestone_id: string;
     }[]>;
@@ -27,8 +27,8 @@ export declare class MemoriesService {
             id: string;
             created_at: Date;
             updated_at: Date;
-            sort_order: number;
             type: string;
+            sort_order: number;
             memory_id: string;
             storage_key: string;
             mime_type: string;
@@ -39,29 +39,29 @@ export declare class MemoriesService {
             duration: import("@prisma/client-runtime-utils").Decimal | null;
         }[];
     } & {
+        title: string;
+        description: string | null;
         id: string;
         created_at: Date;
         updated_at: Date;
-        description: string | null;
-        title: string;
         occurred_at: Date;
         milestone_id: string;
     }>;
     update(id: string, updateMemoryDto: UpdateMemoryDto): Promise<{
+        title: string;
+        description: string | null;
         id: string;
         created_at: Date;
         updated_at: Date;
-        description: string | null;
-        title: string;
         occurred_at: Date;
         milestone_id: string;
     }>;
     remove(id: string): Promise<{
+        title: string;
+        description: string | null;
         id: string;
         created_at: Date;
         updated_at: Date;
-        description: string | null;
-        title: string;
         occurred_at: Date;
         milestone_id: string;
     }>;
