@@ -40,7 +40,9 @@ const dotenv = __importStar(require("dotenv"));
 dotenv.config();
 const pool = new pg_1.Pool({
     connectionString: process.env.DATABASE_URL,
-    ssl: { rejectUnauthorized: false }
+    ssl: process.env.NODE_ENV === 'production' || process.env.DATABASE_URL?.includes('render.com')
+        ? { rejectUnauthorized: false }
+        : undefined
 });
 const adapter = new adapter_pg_1.PrismaPg(pool);
 const prisma = new client_1.PrismaClient({ adapter });
