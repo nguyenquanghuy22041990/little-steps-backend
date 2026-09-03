@@ -1,8 +1,10 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { Controller, UseGuards, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
 import { MemoriesService } from './memories.service';
 import { CreateMemoryDto } from './dto/create-memory.dto';
 import { UpdateMemoryDto } from './dto/update-memory.dto';
 
+@UseGuards(JwtAuthGuard)
 @Controller('memories')
 export class MemoriesController {
   constructor(private readonly memoriesService: MemoriesService) {}

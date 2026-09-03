@@ -7,60 +7,56 @@ import { PrismaService } from '../prisma/prisma.service';
 export class JourneysService {
   constructor(private prisma: PrismaService) {}
 
-  async create(createJourneyDto: CreateJourneyDto) {
+  async create(createJourneyDto: CreateJourneyDto, userId: string) {
     const { start_date, end_date, user_id, ...rest } = createJourneyDto;
     
-    // Ensure user exists for V1 mockup
-    const user = await this.prisma.user.findUnique({ where: { id: user_id } });
-    if (!user) {
-      await this.prisma.user.create({ data: { id: user_id } });
-    }
-
     return this.prisma.journey.create({
       data: {
         ...rest,
         type: 'CHILD',
-        user_id,
+        user_id: userId,
         start_date: start_date ? new Date(start_date) : null,
         end_date: end_date ? new Date(end_date) : null,
       },
     });
   }
 
-  findAll() {
-    return this.prisma.journey.findMany({ include: { child: true } });
+  findAll(userId: string) {
+    return this.prisma.journey.findMany({ 
+      where: { user_id: userId },
+      include: { child: true } 
+    });
   }
 
-  async findOne(id: string) {
+  async findOne(id: string, userId: string) {
     const journey = await this.prisma.journey.findUnique({
-      where: { id },
+      where: { id, user_id: userId },
       include: { child: true, milestones: { orderBy: { occurred_at: 'asc' } } },
     });
     if (!journey) throw new NotFoundException(`Journey not found`);
     return journey;
   }
 
-  async update(id: string, updateJourneyDto: UpdateJourneyDto) {
+  async update(id: string, updateJourneyDto: UpdateJourneyDto, userId: string) {
     const { start_date, end_date, ...rest } = updateJourneyDto;
-    try {
-      return await this.prisma.journey.update({
-        where: { id },
-        data: {
-          ...rest,
-          ...(start_date && { start_date: new Date(start_date) }),
-          ...(end_date && { end_date: new Date(end_date) }),
-        },
-      });
-    } catch {
-      throw new NotFoundException(`Journey not found`);
-    }
+    
+    const existing = await this.prisma.journey.findUnique({ where: { id, user_id: userId } });
+    if (!existing) throw new NotFoundException(`Journey not found`);
+
+    return await this.prisma.journey.update({
+      where: { id },
+      data: {
+        ...rest,
+        ...(start_date && { start_date: new Date(start_date) }),
+        ...(end_date && { end_date: new Date(end_date) }),
+      },
+    });
   }
 
-  async remove(id: string) {
-    try {
-      return await this.prisma.journey.delete({ where: { id } });
-    } catch {
-      throw new NotFoundException(`Journey not found`);
-    }
+  async remove(id: string, userId: string) {
+    const existing = await this.prisma.journey.findUnique({ where: { id, user_id: userId } });
+    if (!existing) throw new NotFoundException(`Journey not found`);
+
+    return await this.prisma.journey.delete({ where: { id } });
   }
 }

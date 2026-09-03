@@ -13,6 +13,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MemoriesController = void 0;
+const jwt_auth_guard_1 = require("../auth/guards/jwt-auth.guard");
 const common_1 = require("@nestjs/common");
 const memories_service_1 = require("./memories.service");
 const create_memory_dto_1 = require("./dto/create-memory.dto");
@@ -75,6 +76,7 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], MemoriesController.prototype, "remove", null);
 exports.MemoriesController = MemoriesController = __decorate([
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Controller)('memories'),
     __metadata("design:paramtypes", [memories_service_1.MemoriesService])
 ], MemoriesController);

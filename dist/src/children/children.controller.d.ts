@@ -9,8 +9,8 @@ export declare class ChildrenController {
         created_at: Date;
         updated_at: Date;
         name: string;
-        birthday: Date;
         journey_id: string;
+        birthday: Date;
         avatar_storage_key: string | null;
     }>;
     findAll(journey_id?: string): import("@prisma/client").Prisma.PrismaPromise<{
@@ -18,8 +18,8 @@ export declare class ChildrenController {
         created_at: Date;
         updated_at: Date;
         name: string;
-        birthday: Date;
         journey_id: string;
+        birthday: Date;
         avatar_storage_key: string | null;
     }[]>;
     findOne(id: string): Promise<{
@@ -27,8 +27,8 @@ export declare class ChildrenController {
         created_at: Date;
         updated_at: Date;
         name: string;
-        birthday: Date;
         journey_id: string;
+        birthday: Date;
         avatar_storage_key: string | null;
     }>;
     update(id: string, updateChildDto: UpdateChildDto): Promise<{
@@ -36,8 +36,8 @@ export declare class ChildrenController {
         created_at: Date;
         updated_at: Date;
         name: string;
-        birthday: Date;
         journey_id: string;
+        birthday: Date;
         avatar_storage_key: string | null;
     }>;
     remove(id: string): Promise<{
@@ -45,8 +45,8 @@ export declare class ChildrenController {
         created_at: Date;
         updated_at: Date;
         name: string;
-        birthday: Date;
         journey_id: string;
+        birthday: Date;
         avatar_storage_key: string | null;
     }>;
 }

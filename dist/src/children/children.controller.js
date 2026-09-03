@@ -13,6 +13,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ChildrenController = void 0;
+const jwt_auth_guard_1 = require("../auth/guards/jwt-auth.guard");
 const common_1 = require("@nestjs/common");
 const children_service_1 = require("./children.service");
 const create_child_dto_1 = require("./dto/create-child.dto");
@@ -76,6 +77,7 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], ChildrenController.prototype, "remove", null);
 exports.ChildrenController = ChildrenController = __decorate([
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Controller)('children'),
     __metadata("design:paramtypes", [children_service_1.ChildrenService])
 ], ChildrenController);

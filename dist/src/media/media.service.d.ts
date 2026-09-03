@@ -5,10 +5,10 @@ export declare class MediaService {
     private prisma;
     constructor(prisma: PrismaService);
     create(createMediaDto: CreateMediaDto): Promise<{
+        type: string;
         id: string;
         created_at: Date;
         updated_at: Date;
-        type: string;
         sort_order: number;
         memory_id: string;
         storage_key: string;
@@ -20,10 +20,10 @@ export declare class MediaService {
         duration: import("@prisma/client-runtime-utils").Decimal | null;
     }>;
     findAll(): import("@prisma/client").Prisma.PrismaPromise<{
+        type: string;
         id: string;
         created_at: Date;
         updated_at: Date;
-        type: string;
         sort_order: number;
         memory_id: string;
         storage_key: string;
@@ -35,10 +35,10 @@ export declare class MediaService {
         duration: import("@prisma/client-runtime-utils").Decimal | null;
     }[]>;
     findOne(id: string): Promise<{
+        type: string;
         id: string;
         created_at: Date;
         updated_at: Date;
-        type: string;
         sort_order: number;
         memory_id: string;
         storage_key: string;
@@ -50,10 +50,10 @@ export declare class MediaService {
         duration: import("@prisma/client-runtime-utils").Decimal | null;
     }>;
     update(id: string, updateMediaDto: UpdateMediaDto): Promise<{
+        type: string;
         id: string;
         created_at: Date;
         updated_at: Date;
-        type: string;
         sort_order: number;
         memory_id: string;
         storage_key: string;
@@ -65,10 +65,10 @@ export declare class MediaService {
         duration: import("@prisma/client-runtime-utils").Decimal | null;
     }>;
     remove(id: string): Promise<{
+        type: string;
         id: string;
         created_at: Date;
         updated_at: Date;
-        type: string;
         sort_order: number;
         memory_id: string;
         storage_key: string;

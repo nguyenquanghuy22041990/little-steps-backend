@@ -13,6 +13,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.StorageController = void 0;
+const jwt_auth_guard_1 = require("../auth/guards/jwt-auth.guard");
 const common_1 = require("@nestjs/common");
 const storage_service_1 = require("./storage.service");
 const get_presigned_url_dto_1 = require("./dto/get-presigned-url.dto");
@@ -34,6 +35,7 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], StorageController.prototype, "getPresignedUrl", null);
 exports.StorageController = StorageController = __decorate([
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Controller)('storage'),
     __metadata("design:paramtypes", [storage_service_1.StorageService])
 ], StorageController);

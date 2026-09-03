@@ -5,8 +5,8 @@ export declare class MemoriesController {
     private readonly memoriesService;
     constructor(memoriesService: MemoriesService);
     create(createMemoryDto: CreateMemoryDto): Promise<{
-        title: string;
         description: string | null;
+        title: string;
         id: string;
         created_at: Date;
         updated_at: Date;
@@ -14,8 +14,8 @@ export declare class MemoriesController {
         milestone_id: string;
     }>;
     findAll(): import("@prisma/client").Prisma.PrismaPromise<{
-        title: string;
         description: string | null;
+        title: string;
         id: string;
         created_at: Date;
         updated_at: Date;
@@ -24,10 +24,10 @@ export declare class MemoriesController {
     }[]>;
     findOne(id: string): Promise<{
         media: {
+            type: string;
             id: string;
             created_at: Date;
             updated_at: Date;
-            type: string;
             sort_order: number;
             memory_id: string;
             storage_key: string;
@@ -39,8 +39,8 @@ export declare class MemoriesController {
             duration: import("@prisma/client-runtime-utils").Decimal | null;
         }[];
     } & {
-        title: string;
         description: string | null;
+        title: string;
         id: string;
         created_at: Date;
         updated_at: Date;
@@ -48,8 +48,8 @@ export declare class MemoriesController {
         milestone_id: string;
     }>;
     update(id: string, updateMemoryDto: UpdateMemoryDto): Promise<{
-        title: string;
         description: string | null;
+        title: string;
         id: string;
         created_at: Date;
         updated_at: Date;
@@ -57,8 +57,8 @@ export declare class MemoriesController {
         milestone_id: string;
     }>;
     remove(id: string): Promise<{
-        title: string;
         description: string | null;
+        title: string;
         id: string;
         created_at: Date;
         updated_at: Date;

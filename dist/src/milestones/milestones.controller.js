@@ -13,6 +13,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MilestonesController = void 0;
+const jwt_auth_guard_1 = require("../auth/guards/jwt-auth.guard");
 const common_1 = require("@nestjs/common");
 const milestones_service_1 = require("./milestones.service");
 const create_milestone_dto_1 = require("./dto/create-milestone.dto");
@@ -76,6 +77,7 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], MilestonesController.prototype, "remove", null);
 exports.MilestonesController = MilestonesController = __decorate([
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Controller)('milestones'),
     __metadata("design:paramtypes", [milestones_service_1.MilestonesService])
 ], MilestonesController);

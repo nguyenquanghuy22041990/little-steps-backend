@@ -17,10 +17,21 @@ const prisma = new PrismaClient({ adapter });
 async function main() {
   console.log('Seeding dummy user...');
   const DUMMY_USER_ID = 'd1b764cb-58a4-47ed-87cb-1555df6d0b57';
+  // Note: For real apps, we use bcrypt. Here we just put a dummy hash for the seed user.
+  // password123 hashed with bcrypt round 10
+  const dummyPasswordHash = '$2b$10$EP6Yh/uA/lHpx7gq0w/4uOXyGkEw7xHhHhO4Fw0/tG3Z3H1W/3F3K';
+  
   await prisma.user.upsert({
     where: { id: DUMMY_USER_ID },
-    update: {},
-    create: { id: DUMMY_USER_ID },
+    update: {
+      email: 'test@littlesteps.com',
+      password_hash: dummyPasswordHash,
+    },
+    create: { 
+      id: DUMMY_USER_ID,
+      email: 'test@littlesteps.com',
+      password_hash: dummyPasswordHash,
+    },
   });
 
   console.log('Seeding milestone definitions...');
